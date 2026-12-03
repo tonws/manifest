@@ -1,0 +1,26 @@
+{
+  "name": "tonws-manifest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --infer-origin-from-routes=false",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261129.1": true,
+    "esbuild@0.28.2": true
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "license": "MIT"
+}

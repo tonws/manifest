@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+
+.claude/
+.cursor/
+.aider*
+.continue/
+.copilot/
+.windsurf/
+CLAUDE.md
+AGENTS.md
+.cursorrules

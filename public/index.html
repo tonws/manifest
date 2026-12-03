@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TON Connect manifest generator · TONWS</title>
+  <meta name="description" content="Create and host a tonconnect-manifest.json on a public URL, so you can develop TON Connect apps on localhost.">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">TONWS</p>
+      <h1>TON Connect manifest generator</h1>
+      <p class="lede">
+        Wallets fetch your <code>tonconnect-manifest.json</code> from the public internet, so a manifest
+        on <code>localhost</code> never reaches them. Fill this in and get a hosted manifest URL to
+        paste into your app.
+      </p>
+    </header>
+
+    <form id="manifest-form" novalidate>
+      <label>
+        <span>App name</span>
+        <input name="name" required maxlength="64" placeholder="My TON App" autocomplete="off">
+        <small>Shown to the user in the wallet's connect prompt.</small>
+      </label>
+
+      <label>
+        <span>App URL</span>
+        <input name="url" type="url" required placeholder="https://myapp.example">
+        <small>
+          Must be <code>https://</code> on a real domain; the spec does not allow <code>localhost</code> here,
+          even while your app runs locally. No domain yet? Use your repository URL.
+        </small>
+      </label>
+
+      <label>
+        <span>Icon</span>
+        <input name="icon" type="file" accept="image/png" required>
+        <small>Square PNG, 180 to 1024 px (180×180 recommended), up to 256 KB.</small>
+      </label>
+      <img id="icon-preview" alt="" hidden>
+
+      <details>
+        <summary>Optional links</summary>
+        <label>
+          <span>Terms of use URL</span>
+          <input name="termsOfUseUrl" type="url" placeholder="https://myapp.example/terms">
+        </label>
+        <label>
+          <span>Privacy policy URL</span>
+          <input name="privacyPolicyUrl" type="url" placeholder="https://myapp.example/privacy">
+        </label>
+      </details>
+
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button type="submit">Create manifest</button>
+    </form>
+
+    <section id="result" hidden>
+      <h2>Your manifest is live</h2>
+      <div class="copy-row">
+        <input id="manifest-url" readonly aria-label="Manifest URL">
+        <button type="button" data-copy="manifest-url">Copy</button>
+      </div>
+      <p class="note">
+        Manifests can't be edited. To change something, create a new one and update the URL in your
+        app; a new URL also makes wallets drop their cached copy.
+      </p>
+
+      <h3>React (<code>@tonconnect/ui-react</code>)</h3>
+      <pre id="snippet-react"></pre>
+
+      <h3>JavaScript (<code>@tonconnect/ui</code>)</h3>
+      <pre id="snippet-js"></pre>
+
+      <h3>Manifest</h3>
+      <pre id="manifest-json"></pre>
+    </section>
+
+    <footer>
+      <a href="https://github.com/tonws/manifest">Source on GitHub</a>
+      <a href="https://github.com/tonws/manifest/issues/new?title=Abuse%20report">Report a manifest</a>
+    </footer>
+  </main>
+</body>
+</html>
